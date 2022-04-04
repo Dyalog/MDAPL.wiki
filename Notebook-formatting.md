@@ -35,5 +35,47 @@ The whole admonition must be contained inside a single cell and the contents ins
 
 Support for exercises and solutions is added through the [`sphinx-exercise` Sphinx extension](https://github.com/executablebooks/sphinx-exercise).
 Much like with admonitions, the syntax for exercises and corresponding solutions looks awkward in Jupyter.
-Exercises are enclosed between the HTML comments `<!-- exercise label -->` and `<!-- end -->` and exercises are enclosed between the HTML comments `<!-- solution label -->` and `<!-- end -->`.
-The `label` defines the anchor used to let solutions refer to their specific exercises.
+Exercises are enclosed between the HTML comments `<!-- exercise label -->` and `<!-- end -->` and solutions are tagged with `<!-- solution label -->` preceding the “solution header”.
+`label` defines the anchor used to let solutions refer to their specific exercises. To **prevent collision with other anchors**, consider using a label prefix like `ex-`.
+
+The content within the delimiters must be in a single cell and follows a structure similar to that of admonitions:
+
+ - one “header” line, typically with a manual exercise number, e.g., `***Exercise 13***:`;
+ - one blank line; and
+ - one or more lines containing the exercise itself.
+
+Unlike admonitions, exercises **cannot** be written inside blockquotes.
+
+**Example**:
+
+````
+<!-- exercise ex-depth -->
+***Exercise 13***:
+
+Compute the depth of the results of the following APL expressions:
+
+```APL
+0
+⍳10
+(1 2 3)(4 5 6)
+```
+
+You can check your answers by making use of the function _depth_ `≡`.
+<!-- end -->
+````
+
+````
+<!-- solution ex-depth -->
+***Solution 13***:
+
+We can just check the results in the session:
+
+```APL
+      ≡0
+0
+      ≡⍳10
+1
+      ≡(1 2 3)(4 5 6)
+2
+```
+````
