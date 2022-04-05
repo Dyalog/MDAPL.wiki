@@ -3,6 +3,8 @@ On top of that, a couple of other formatting options are supported through the u
 
 ## Admonitions
 
+### Format
+
 Admonitions are supported by MyST syntax but they are rendered awkwardly in Jupyter, so we use a different approach in the notebooks.
 Admonitions are enclosed by HTML comments.
 The leading comment is `<!-- begin name [style=] -->` and the trailing comment is `<!-- end -->`.
@@ -19,7 +21,7 @@ The whole admonition must be contained inside a single cell and the contents ins
  - one or more lines of actual content to be displayed inside the admonition.
     - if all content lines are preceded by ` > `, the admonition is displayed as a blockquote in the raw notebook and the blockquote is stripped from the rich HTML output.
 
-**Example**:
+### Example
 
 ```
 <!-- begin My Admonition style=remark -->
@@ -32,6 +34,8 @@ The whole admonition must be contained inside a single cell and the contents ins
 ```
 
 ## Exercises and solutions
+
+### Format
 
 Support for exercises and solutions is added through the [`sphinx-exercise` Sphinx extension](https://github.com/executablebooks/sphinx-exercise).
 Much like with admonitions, the syntax for exercises and corresponding solutions looks awkward in Jupyter.
@@ -46,7 +50,7 @@ The content within the delimiters must be in a single cell and follows a structu
 
 Unlike admonitions, exercises **cannot** be written inside blockquotes.
 
-**Example**:
+### Example
 
 ````
 <!-- exercise ex-depth -->
@@ -79,3 +83,26 @@ We can just check the results in the session:
 2
 ```
 ````
+
+### Adding exercise examples with the solution
+
+It may be helpful to include a couple of solution examples for the readers to verify their code.
+Cells that contain the output as if the correct solution had already been implemented can be tagged with `skip-execution` to prevent the build system to re-run those cells.
+
+For example, if the book has an exercise asking the reader to implement a function `Inc` that adds 1 to the input argument, the following cells may look like:
+
+```APL
+      Inc 1
+2
+```
+```APL
+      Inc ¯10
+¯9
+```
+
+However, if those cells are left as-is, the build system will run the notebook in sequence and will throw errors upon reaching those cells because `Inc` hasn't been defined yet.
+That is why we tag those cells with `skip-execution`.
+There are multiple ways to edit cell metadata in the Jupyter interface.
+One of the most convenient ways is to use the menu “View” > “Cell Toolbar” > “Tags”.
+
+**Attention**: The tag `skip-execution` requires `nbclient>=0.5.5` as per the discussion in [this Jupyter Book issue](https://github.com/executablebooks/jupyter-book/issues/833) and, in particular, [this comment](https://github.com/executablebooks/jupyter-book/issues/833#issuecomment-926173638).
