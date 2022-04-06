@@ -1,6 +1,22 @@
 In order to ensure that the MDAPL notebooks can be used as stand-alone notebooks and to make sure that the HTML output is as rich as possible, the prose in the notebooks is written with the MyST flavour of Markdown (cheatsheet available [here](https://jupyterbook.org/reference/cheatsheet.html)).
 On top of that, a couple of other formatting options are supported through the use of Sphinx extensions and/or custom scripting.
 
+
+## Cross-Referencing
+
+Cross-references can be written with the regular Jupyter syntax which allows to reference (sub)sections in the same notebook or in different notebooks.
+Some custom scripting changes those links (and adds the relevant anchors) so that the Jupyter-friendly cross-references also work in the final output formats.
+
+Notice that the text that contains the link in the Jupyter notebooks is replaced by the name of the chapter/(sub)section, so the prose that surrounds the link must make sense in both formats.
+For example:
+
+```
+We first introduced these primitives in [a previous section](./Other-Notebook.ipynb#Other-Section).
+```
+
+In the Jupyter notebook interface, this sentence reads “We first introduced these primitives in a previous section.”, but in other output formats (like HTML) the sentence will read “We first introduced these primitives in Section X.Y”.
+
+
 ## Admonitions
 
 ### Format
@@ -32,6 +48,7 @@ The whole admonition must be contained inside a single cell and the contents ins
  > Isn't this neat?
 <!-- end -->
 ```
+
 
 ## Exercises and Solutions
 
@@ -106,3 +123,37 @@ There are multiple ways to edit cell metadata in the Jupyter interface.
 One of the most convenient ways is to use the menu “View” > “Cell Toolbar” > “Tags”.
 
 **Attention**: The tag `skip-execution` requires `nbclient>=0.5.5` as per the discussion in [this Jupyter Book issue](https://github.com/executablebooks/jupyter-book/issues/833) and, in particular, [this comment](https://github.com/executablebooks/jupyter-book/issues/833#issuecomment-926173638).
+
+
+## Figures
+
+Figures are included with the regular markdown syntax for images: `![alt text](img_path)`.
+
+### Location
+
+Figures are expected to be included from within the folder `res`.
+This is relevant for the build process and because of the way links to figures work.
+
+### Caption
+
+Figure captions are take verbatim from the alt text written within brackets `[]` in the markdown source.
+
+### Referencing
+
+To reference a figure in the HTML output use `<!--figure-->placeholder text<!--filename-->`.
+The second comment contains `filename`, which should be the file name of the figure to reference _without_ the `res/` prefix and without the extension.
+
+Notice that the `placeholder text` is the text shown in the vanilla Jupyter notebooks and will have no link whatsoever.
+At the same time, this placeholder text is replaced by the figure link in the style of `Figure X.X`.
+Therefore, the prose surrounding the placeholder text must make sense when the placeholder text is replaced by the figure name/number.
+
+Generally, the placeholder text is a positional reference to the figure.
+For example:
+
+```
+![A cute cat](res/cute_cat.png)
+
+<!--figure-->The figure above<!--cute_cat--> shows a cute cat.
+```
+
+In the Jupyter notebook interface, the sentence reads “The figure above shows a cute cat.” whereas the HTML output will show something like “Figure X.Y shows a cute cat.”.
