@@ -33,7 +33,7 @@ The whole admonition must be contained inside a single cell and the contents ins
 <!-- end -->
 ```
 
-## Exercises and solutions
+## Exercises and Solutions
 
 ### Format
 
@@ -84,7 +84,7 @@ We can just check the results in the session:
 ```
 ````
 
-### Adding exercise examples with the solution
+### Adding Exercise Examples with the Solution
 
 It may be helpful to include a couple of solution examples for the readers to verify their code.
 Cells that contain the output as if the correct solution had already been implemented can be tagged with `skip-execution` to prevent the build system to re-run those cells.
