@@ -1,6 +1,14 @@
 To ensure that the book is as consistent as possible, we outline here the style guide that the book prose observes.
 
 
+# Contractions
+
+Avoid contractions.
+
+ - **Don't**: Didn't you know that's what it's supposed to do?
+ - **Do**: Did you not know that is what it is supposed to do?
+
+
 # Primitive Names
 
 Italicise primitive names but don't capitalise them.
