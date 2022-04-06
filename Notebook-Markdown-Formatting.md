@@ -2,7 +2,7 @@ In order to ensure that the MDAPL notebooks can be used as stand-alone notebooks
 On top of that, a couple of other formatting options are supported through the use of Sphinx extensions and/or custom scripting.
 
 
-## Cross-Referencing
+# Cross-Referencing
 
 Cross-references can be written with the regular Jupyter syntax which allows to reference (sub)sections in the same notebook or in different notebooks.
 Some custom scripting changes those links (and adds the relevant anchors) so that the Jupyter-friendly cross-references also work in the final output formats.
@@ -17,9 +17,9 @@ We first introduced these primitives in [a previous section](./Other-Notebook.ip
 In the Jupyter notebook interface, this sentence reads “We first introduced these primitives in a previous section.”, but in other output formats (like HTML) the sentence will read “We first introduced these primitives in Section X.Y”.
 
 
-## Admonitions
+# Admonitions
 
-### Format
+## Format
 
 Admonitions are supported by MyST syntax but they are rendered awkwardly in Jupyter, so we use a different approach in the notebooks.
 Admonitions are enclosed by HTML comments.
@@ -37,7 +37,7 @@ The whole admonition must be contained inside a single cell and the contents ins
  - one or more lines of actual content to be displayed inside the admonition.
     - if all content lines are preceded by ` > `, the admonition is displayed as a blockquote in the raw notebook and the blockquote is stripped from the rich HTML output.
 
-### Example
+## Example
 
 ```
 <!-- begin My Admonition style=remark -->
@@ -50,9 +50,9 @@ The whole admonition must be contained inside a single cell and the contents ins
 ```
 
 
-## Exercises and Solutions
+# Exercises and Solutions
 
-### Format
+## Format
 
 Support for exercises and solutions is added through the [`sphinx-exercise` Sphinx extension](https://github.com/executablebooks/sphinx-exercise).
 Much like with admonitions, the syntax for exercises and corresponding solutions looks awkward in Jupyter.
@@ -67,7 +67,7 @@ The content within the delimiters must be in a single cell and follows a structu
 
 Unlike admonitions, exercises **cannot** be written inside blockquotes.
 
-### Example
+## Example
 
 ````
 <!-- exercise ex-depth -->
@@ -101,7 +101,7 @@ We can just check the results in the session:
 ```
 ````
 
-### Adding Exercise Examples with the Solution
+## Adding Exercise Examples with the Solution
 
 It may be helpful to include a couple of solution examples for the readers to verify their code.
 Cells that contain the output as if the correct solution had already been implemented can be tagged with `skip-execution` to prevent the build system to re-run those cells.
@@ -125,20 +125,20 @@ One of the most convenient ways is to use the menu “View” > “Cell Toolbar�
 **Attention**: The tag `skip-execution` requires `nbclient>=0.5.5` as per the discussion in [this Jupyter Book issue](https://github.com/executablebooks/jupyter-book/issues/833) and, in particular, [this comment](https://github.com/executablebooks/jupyter-book/issues/833#issuecomment-926173638).
 
 
-## Figures
+# Figures
 
 Figures are included with the regular markdown syntax for images: `![alt text](img_path)`.
 
-### Location
+## Location
 
 Figures are expected to be included from within the folder `res`.
 This is relevant for the build process and because of the way links to figures work.
 
-### Caption
+## Caption
 
 Figure captions are take verbatim from the alt text written within brackets `[]` in the markdown source.
 
-### Referencing
+## Referencing
 
 To reference a figure in the HTML output use `<!--figure-->placeholder text<!--filename-->`.
 The second comment contains `filename`, which should be the file name of the figure to reference _without_ the `res/` prefix and without the extension.
