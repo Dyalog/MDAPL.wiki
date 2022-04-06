@@ -40,7 +40,7 @@ When referring to menu navigation, use the HTML entity `&#8680;` (&#8680;) to in
 When in doubt, the default is to follow the [Oxford Style Guide](https://www.ox.ac.uk/public-affairs/style-guide).
 Remember to always take common sense into account.
 
-# Consistency over Style Correctness
+# Consistency Over Style Correctness
 
 In matters of style, it is best to be consistently “wrong” than inconsistently “right”.
 For example, it would be better to have _all_ titles consistently lower case than some titles in title case (like outlined above) and others in all lower case.
