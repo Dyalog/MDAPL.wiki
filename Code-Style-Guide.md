@@ -3,7 +3,7 @@ This page documents the code style guide that the book observes.
 
 # Naming
 
-When naming variables, use `pascalCase`; when naming functions, use `CamelCase`.
+When naming variables, use `firstLowerCase`; when naming functions, use `FirstUpperCase`.
 
 
 # Commands
