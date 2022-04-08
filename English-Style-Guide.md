@@ -14,6 +14,8 @@ Avoid contractions.
 Italicise primitive names but don't capitalise them.
 The added emphasis is to help distinguish the regular English word from the primitive name.
 
+Refer to <https://docs.dyalog.com/latest/CheatSheet%20-%20Nomenclature%20-%20Functions%20and%20Operators.pdf> for the official names of the glyphs and corresponding primitive functions/operators.
+
 # Figure Captions
 
 Captions of figures are punctuated.
