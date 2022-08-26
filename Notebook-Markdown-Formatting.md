@@ -50,6 +50,30 @@ The whole admonition must be contained inside a single cell and the contents ins
 ```
 
 
+# Footnotes
+
+Jupyter notebooks don't support the syntax `[^anchor]` for footnotes, so we use an asterisk `*` to mark a footnote and then use a custom admonition to present it.
+
+## Format
+
+In the prose, just include an asterisk `*` to signal the presence of a footnote.
+This asterisk has **no real impact** in the output, in that there are no plugins or custom scripting processing it.
+The footnote itself is just a `footnote` admonition.
+The styling around the word “note” in the admonition looks uneven because the extra asterisk `*` is used to link visually the footnote to the location where it shows up.
+
+## Example
+
+```
+The sentence “Buffalo buffalo Buffalo buffalo buffalo buffalo Buffalo buffalo”* uses a single unique word.
+
+<!-- begin footnote -->
+***Note**:
+
+ > This is a valid English sentence where “Buffalo” refers to the city, the animal, and the verb that means “to bully”.
+<!-- end -->
+```
+
+
 # Exercises and Solutions
 
 ## Format
@@ -137,6 +161,7 @@ This is relevant for the build process and because of the way links to figures w
 ## Caption
 
 Figure captions are take verbatim from the alt text written within brackets `[]` in the markdown source.
+The alt text/caption is not enclosed in quotes `""`.
 
 ## Referencing
 
